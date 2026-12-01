@@ -11,11 +11,10 @@ export const twitchConfig = {
   channelUrl: 'https://www.twitch.tv/shunoroi',
   clipsUrl: 'https://www.twitch.tv/shunoroi/clips?filter=clips&range=all',
   /**
-   * URL de proxy seguro (p. ej. Cloudflare Worker) que devuelve:
-   * { isLive: boolean, title?: string, game?: string, viewerCount?: number, startedAt?: string }
-   * Nunca incluyas VITE_CLIENT_SECRET en el cliente.
+   * En Vercel se resuelve automáticamente con la función serverless `/api/twitch-status`
+   * usando TWITCH_CLIENT_ID y TWITCH_CLIENT_SECRET solo en el servidor.
    */
-  statusEndpoint: import.meta.env.VITE_TWITCH_STATUS_URL || '',
+  statusEndpoint: import.meta.env.VITE_TWITCH_STATUS_URL || '/api/twitch-status',
   offlineMessage: 'Juegos indie, variedad y charlas con el chat cuando cae el sol.',
 }
 

@@ -42,8 +42,9 @@ export function useTwitchStatus() {
         signal: controller.signal,
       })
 
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`)
+      const contentType = response.headers.get('content-type') || ''
+      if (!response.ok || !contentType.includes('application/json')) {
+        throw new Error(`Unexpected response: ${response.status}`)
       }
 
       const payload = await response.json()
