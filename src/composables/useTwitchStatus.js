@@ -39,6 +39,7 @@ export function useTwitchStatus() {
     try {
       const response = await fetch(twitchConfig.statusEndpoint, {
         headers: { Accept: 'application/json' },
+        cache: 'no-store',
         signal: controller.signal,
       })
 
@@ -54,7 +55,14 @@ export function useTwitchStatus() {
       viewerCount.value = Number.isFinite(Number(payload?.viewerCount))
         ? Number(payload.viewerCount)
         : 0
-    } catch {
+
+      if (import.meta.env.DEV) {
+        console.info('[TwitchStatus]', payload)
+      }
+    } catch (error) {
+      if (import.meta.env.DEV) {
+        console.warn('[TwitchStatus] No se pudo consultar el estado:', error)
+      }
       // Fallback silencioso a estado offline si el proxy no responde
       isLive.value = false
       streamTitle.value = ''
